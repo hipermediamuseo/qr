@@ -1,3 +1,18 @@
 {
-  "qrs": {}
+  "qrs": {
+    "prueba": {
+      "name": "Prueba",
+      "type": "link",
+      "url": "https://www.google.com/maps",
+      "active": true,
+      "page": {
+        "title": "",
+        "text": "",
+        "images": [],
+        "buttons": [],
+        "accent": "#7c3aed"
+      },
+      "updated": "2026-12-15T16:37:35.566Z"
+    }
+  }
 }
