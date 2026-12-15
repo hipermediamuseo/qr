@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>QR Studio · Panel</title>
+<link rel="stylesheet" href="admin.css">
+<script src="https://unpkg.com/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+<script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark"></span> QR Studio</div>
+  <div class="top-right">
+    <span id="status" class="pill">Modo local</span>
+    <button id="btnSettings" class="btn ghost">⚙ Ajustes</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Lista -->
+  <aside class="panel list">
+    <button id="btnNew" class="btn primary full">+ Nuevo QR</button>
+    <input id="search" class="input" placeholder="Buscar…">
+    <ul id="qrList"></ul>
+  </aside>
+
+  <!-- Editor -->
+  <section class="panel editor">
+    <div id="empty" class="empty">
+      <h2>Crea tu primer QR</h2>
+      <p>Los QR apuntan a una dirección fija. Puedes cambiar su contenido cuando quieras sin reimprimirlos.</p>
+    </div>
+
+    <div id="editorBody" hidden>
+      <div class="tabs">
+        <button class="tab active" data-tab="content">Contenido</button>
+        <button class="tab" data-tab="design">Diseño</button>
+      </div>
+
+      <!-- CONTENIDO -->
+      <div class="tabpane" id="tab-content">
+        <div class="grid2">
+          <label>Nombre<input id="fName" class="input" placeholder="Menú del restaurante"></label>
+          <label>ID (va dentro del QR, no se puede cambiar)<input id="fId" class="input mono" placeholder="menu"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="fActive" checked> Activo</label>
+
+        <div class="seg" id="fType">
+          <button data-v="link" class="on">🔗 Enlace</button>
+          <button data-v="page">🖼 Página (texto + imágenes)</button>
+          <button data-v="file">📄 Archivo</button>
+        </div>
+
+        <div data-show="link">
+          <label>URL de destino<input id="fUrl" class="input" placeholder="https://…"></label>
+        </div>
+
+        <div data-show="page" hidden>
+          <div class="grid2">
+            <label>Título<input id="pTitle" class="input"></label>
+            <label>Color de la página<input id="pAccent" type="color" value="#7c3aed" class="color"></label>
+          </div>
+          <label>Texto<textarea id="pText" class="input" rows="5"></textarea></label>
+          <div class="subhead">Imágenes <label class="btn small">Subir imágenes<input id="pImgUpload" type="file" accept="image/*" multiple hidden></label></div>
+          <div id="pImages" class="thumbs"></div>
+          <div class="subhead">Botones <button id="pAddBtn" class="btn small">+ Añadir botón</button></div>
+          <div id="pButtons"></div>
+        </div>
+
+        <div data-show="file" hidden>
+          <div class="subhead">Archivo (PDF, etc.) <label class="btn small">Subir archivo<input id="fFileUpload" type="file" hidden></label></div>
+          <p id="fFileName" class="muted">Sin archivo.</p>
+        </div>
+      </div>
+
+      <!-- DISEÑO -->
+      <div class="tabpane" id="tab-design" hidden>
+        <div class="subhead">Plantillas</div>
+        <div id="presets" class="presets"></div>
+
+        <div class="subhead">Logo</div>
+        <div class="logo-row">
+          <div id="logoThumb" class="logo-thumb">Sin logo</div>
+          <div class="logo-ctrl">
+            <label class="btn small">Subir logo<input id="logoUpload" type="file" accept="image/*" hidden></label>
+            <button id="logoRemove" class="btn small ghost">Quitar</button>
+            <label>Tamaño <input type="range" min="0.15" max="0.5" step="0.01" data-d="logo.size"></label>
+            <label>Espacio alrededor <input type="range" min="0" max="20" step="1" data-d="logo.margin"></label>
+            <label class="check"><input type="checkbox" data-d="logo.hide"> Limpiar puntos detrás del logo</label>
+          </div>
+        </div>
+
+        <div class="subhead">Forma de los módulos</div>
+        <div class="chips" data-d="dots.type">
+          <button data-v="square">Cuadrado</button><button data-v="dots">Puntos</button>
+          <button data-v="rounded">Redondeado</button><button data-v="extra-rounded">Muy redondeado</button>
+          <button data-v="classy">Elegante</button><button data-v="classy-rounded">Elegante redondo</button>
+        </div>
+
+        <div class="subhead">Color de los módulos</div>
+        <div class="chips" data-d="dots.mode">
+          <button data-v="solid">Sólido</button><button data-v="linear">Degradado lineal</button><button data-v="radial">Degradado radial</button>
+        </div>
+        <div class="row">
+          <label>Color 1<input type="color" data-d="dots.c1" class="color"></label>
+          <label data-grad>Color 2<input type="color" data-d="dots.c2" class="color"></label>
+          <label data-grad>Ángulo <input type="range" min="0" max="360" step="5" data-d="dots.rot"></label>
+        </div>
+
+        <div class="subhead">Esquinas exteriores</div>
+        <div class="chips" data-d="cornerSq.type">
+          <button data-v="square">Cuadrada</button><button data-v="extra-rounded">Redondeada</button><button data-v="dot">Círculo</button>
+          <button data-v="classy">Elegante</button><button data-v="dots">Puntos</button>
+        </div>
+        <label class="inline">Color <input type="color" data-d="cornerSq.color" class="color"></label>
+
+        <div class="subhead">Esquinas interiores</div>
+        <div class="chips" data-d="cornerDot.type">
+          <button data-v="square">Cuadrada</button><button data-v="dot">Círculo</button><button data-v="rounded">Redondeada</button>
+          <button data-v="classy">Elegante</button><button data-v="dots">Puntos</button>
+        </div>
+        <label class="inline">Color <input type="color" data-d="cornerDot.color" class="color"></label>
+
+        <div class="subhead">Fondo y forma</div>
+        <div class="row">
+          <label>Fondo<input type="color" data-d="bg.color" class="color"></label>
+          <label class="check"><input type="checkbox" data-d="bg.transparent"> Transparente</label>
+          <label>Margen <input type="range" min="0" max="40" step="1" data-d="margin"></label>
+        </div>
+        <div class="chips" data-d="shape">
+          <button data-v="square">QR cuadrado</button><button data-v="circle">QR circular</button>
+        </div>
+
+        <div class="subhead">Corrección de errores</div>
+        <div class="chips" data-d="ecl">
+          <button data-v="L">Baja</button><button data-v="M">Media</button><button data-v="Q">Alta</button><button data-v="H">Máxima</button>
+        </div>
+        <p class="muted small">Con logo se usa siempre la máxima para que se pueda leer.</p>
+      </div>
+
+      <div class="actions">
+        <button id="btnDelete" class="btn danger ghost">Eliminar</button>
+        <span id="dirty" class="muted small"></span>
+        <button id="btnSave" class="btn primary">Guardar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vista previa -->
+  <section class="panel preview">
+    <div id="qrBox" class="qr-box"></div>
+    <div id="scanState" class="scan"></div>
+    <div id="warn" class="warn" hidden></div>
+    <div class="qr-url"><span class="muted small">El QR contiene:</span><code id="qrUrl">—</code></div>
+    <a id="openLink" class="btn ghost full" target="_blank" rel="noopener">Abrir destino ↗</a>
+    <div class="dl">
+      <select id="expSize" class="input">
+        <option value="512">512 px</option><option value="1024" selected>1024 px</option>
+        <option value="2048">2048 px</option><option value="4096">4096 px (impresión)</option>
+      </select>
+      <div class="dl-btns">
+        <button class="btn" data-dl="png">PNG</button>
+        <button class="btn" data-dl="svg">SVG</button>
+        <button class="btn" data-dl="jpeg">JPG</button>
+      </div>
+    </div>
+    <p class="muted small">Cambiar el contenido no cambia el QR. Si cambias el diseño, vuelve a descargarlo.</p>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" class="dlg">
+    <h2>Conexión con GitHub</h2>
+    <p class="muted small">Usa un token <b>fine-grained</b> con acceso solo a este repositorio y permiso <b>Contents: Read and write</b>. Se guarda únicamente en este navegador.</p>
+    <div class="grid2">
+      <label>Usuario u organización<input id="sOwner" class="input mono" placeholder="tuusuario"></label>
+      <label>Repositorio<input id="sRepo" class="input mono" placeholder="qr"></label>
+      <label>Rama<input id="sBranch" class="input mono" placeholder="main"></label>
+      <label>Token<input id="sToken" type="password" class="input mono" placeholder="github_pat_…" autocomplete="off"></label>
+    </div>
+    <label>Dominio propio (opcional)<input id="sBase" class="input mono" placeholder="https://qr.midominio.com/"></label>
+    <p class="muted small">Dirección base de los QR: <code id="sPreview">—</code></p>
+    <div class="dlg-row">
+      <button type="button" id="sTest" class="btn">Probar conexión</button>
+      <span id="sResult" class="small"></span>
+    </div>
+    <hr>
+    <div class="dlg-row">
+      <button type="button" id="sExport" class="btn small">Descargar respaldo</button>
+      <label class="btn small">Importar respaldo<input id="sImport" type="file" accept="application/json" hidden></label>
+    </div>
+    <div class="dlg-row end">
+      <button type="button" id="sDisconnect" class="btn ghost danger">Desconectar</button>
+      <button value="cancel" class="btn ghost">Cerrar</button>
+      <button type="button" id="sSave" class="btn primary">Guardar y conectar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="ask">
+  <form method="dialog" class="dlg">
+    <p id="askMsg"></p>
+    <div class="dlg-row end">
+      <button value="no" class="btn ghost">Cancelar</button>
+      <button value="yes" id="askYes" class="btn primary">Aceptar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="admin.js"></script>
+</body>
+</html>
