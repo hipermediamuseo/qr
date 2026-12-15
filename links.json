@@ -27,6 +27,20 @@
         "accent": "#7c3aed"
       },
       "updated": "2026-12-15T16:46:27.376Z"
+    },
+    "instagram-hipermedia": {
+      "name": "Instagram Hipermedia",
+      "type": "link",
+      "url": "https://www.instagram.com/hipermedia.museo.interactivo/",
+      "active": true,
+      "page": {
+        "title": "",
+        "text": "",
+        "images": [],
+        "buttons": [],
+        "accent": "#7c3aed"
+      },
+      "updated": "2026-12-15T18:32:12.156Z"
     }
   }
 }
