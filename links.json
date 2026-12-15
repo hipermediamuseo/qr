@@ -13,6 +13,20 @@
         "accent": "#7c3aed"
       },
       "updated": "2026-12-15T16:37:35.566Z"
+    },
+    "hipermedia-google-map": {
+      "name": "Hipermedia Google map",
+      "type": "link",
+      "url": "https://www.google.com/maps/place//data=!4m3!3m2!1s0x902d6dbba44d1d3f:0x36900a6f73e337d2!12e1?source=g.page.m.ia._&laa=nmx-review-solicitation-ia2",
+      "active": true,
+      "page": {
+        "title": "",
+        "text": "",
+        "images": [],
+        "buttons": [],
+        "accent": "#7c3aed"
+      },
+      "updated": "2026-12-15T16:45:02.150Z"
     }
   }
 }
