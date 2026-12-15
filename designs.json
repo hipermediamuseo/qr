@@ -1,1 +1,32 @@
-{}
+{
+  "prueba": {
+    "shape": "square",
+    "margin": 12,
+    "ecl": "Q",
+    "dots": {
+      "type": "rounded",
+      "mode": "solid",
+      "c1": "#111111",
+      "c2": "#7c3aed",
+      "rot": 45
+    },
+    "cornerSq": {
+      "type": "extra-rounded",
+      "color": "#111111"
+    },
+    "cornerDot": {
+      "type": "dot",
+      "color": "#111111"
+    },
+    "bg": {
+      "color": "#ffffff",
+      "transparent": false
+    },
+    "logo": {
+      "src": null,
+      "size": 0.32,
+      "margin": 6,
+      "hide": true
+    }
+  }
+}
